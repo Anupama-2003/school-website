@@ -1,0 +1,30 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+
+export default function Footer() {
+  return (
+    <footer className="bg-primary text-white py-10 px-6">
+      <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
+        <div>
+          <h3 className="text-xl font-bold mb-3">🏫 BrightFuture School</h3>
+          <p className="text-sm text-blue-200">Empowering students to reach their full potential since 1995.</p>
+        </div>
+        <div>
+          <h4 className="font-semibold mb-3">Quick Links</h4>
+          <ul className="space-y-1 text-sm text-blue-200">
+            {['/', '/about', '/admissions', '/curriculum', '/contact'].map((path, i) => (
+              <li key={path}><Link to={path} className="hover:text-white transition">{['Home','About','Admissions','Curriculum','Contact'][i]}</Link></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h4 className="font-semibold mb-3">Contact</h4>
+          <p className="text-sm text-blue-200">📍 123 School Lane, City</p>
+          <p className="text-sm text-blue-200">📞 +1 234 567 8900</p>
+          <p className="text-sm text-blue-200">✉️ info@brightfuture.edu</p>
+        </div>
+      </div>
+      <p className="text-center text-blue-300 text-xs mt-8">© 2024 BrightFuture School. All rights reserved.</p>
+    </footer>
+  );
+}

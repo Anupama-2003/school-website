@@ -15,7 +15,7 @@ export default function HeroSection() {
             🎓 Admissions Open 2025
           </span>
           <h1 className="text-5xl md:text-6xl font-extrabold leading-tight mb-6">
-            Shaping <span className="text-secondary">Bright</span> Futures,<br />One Student at a Time
+            Learning Today,<br /><span className="text-secondary">Leading Tomorrow</span>
           </h1>
           <p className="text-blue-200 text-lg mb-10 max-w-xl">
             Aionpixel School offers world-class education, modern facilities, and a nurturing environment where every child thrives academically and personally.

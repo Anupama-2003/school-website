@@ -67,7 +67,7 @@ export default function Admissions() {
             <div className="bg-primary text-white rounded-2xl p-6">
               <h3 className="font-bold text-lg mb-2">Need Help?</h3>
               <p className="text-blue-200 text-sm mb-4">Our admissions team is happy to assist you.</p>
-              <p className="text-sm">📞 +1 234 567 8900</p>
+              <p className="text-sm">📞 +91 8943935013</p>
               <p className="text-sm">✉️ admissions@aionpixel.edu</p>
             </div>
           </div>

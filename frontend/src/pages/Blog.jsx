@@ -1,6 +1,6 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { getBlogs, createBlog, updateBlog, deleteBlog } from '../services/blogService';
+import { getBlogs, createBlog, updateBlog, deleteBlog, uploadBlogImage } from '../services/blogService';
 
 const CATEGORIES = ['All', 'News', 'Events', 'Academic', 'Sports', 'Alumni', 'General'];
 
@@ -13,7 +13,7 @@ const CATEGORY_COLORS = {
   General: 'bg-gray-100 text-gray-600',
 };
 
-const emptyForm = { title: '', excerpt: '', content: '', image: '', category: 'General', author: 'Admin', readTime: 3 };
+const emptyForm = { title: '', content: '', image: '', category: 'General', author: 'Admin', readTime: 3 };
 
 function BlogCard({ post, onEdit, onDelete, isAdmin }) {
   return (
@@ -36,7 +36,7 @@ function BlogCard({ post, onEdit, onDelete, isAdmin }) {
           <span>👁 {post.views}</span>
         </div>
         <h3 className="font-bold text-gray-800 text-lg mb-2 line-clamp-2 group-hover:text-primary transition">{post.title}</h3>
-        <p className="text-gray-500 text-sm line-clamp-3 flex-1">{post.excerpt}</p>
+        <p className="text-gray-500 text-sm line-clamp-3 flex-1">{post.content}</p>
         <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100">
           <Link to={`/blog/${post.slug}`} className="text-primary font-semibold text-sm hover:underline">
             Read More →
@@ -54,6 +54,22 @@ function BlogCard({ post, onEdit, onDelete, isAdmin }) {
 }
 
 function BlogModal({ form, setForm, onSave, onClose, loading, editId }) {
+  const fileRef = useRef();
+  const [uploading, setUploading] = useState(false);
+  const [preview, setPreview] = useState(form.image || '');
+
+  const handleFileChange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    setPreview(URL.createObjectURL(file));
+    setUploading(true);
+    try {
+      const res = await uploadBlogImage(file);
+      setForm((f) => ({ ...f, image: res.data.imageUrl }));
+    } catch { alert('Image upload failed. Please try again.'); }
+    finally { setUploading(false); }
+  };
+
   return (
     <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
@@ -62,19 +78,50 @@ function BlogModal({ form, setForm, onSave, onClose, loading, editId }) {
           <button onClick={onClose} className="text-gray-400 hover:text-gray-600 text-2xl leading-none">×</button>
         </div>
         <div className="p-6 space-y-4">
-          {[
-            { label: 'Title', key: 'title', placeholder: 'Post title...' },
-            { label: 'Excerpt', key: 'excerpt', placeholder: 'Short description...' },
-            { label: 'Image URL', key: 'image', placeholder: 'https://...' },
-            { label: 'Author', key: 'author', placeholder: 'Author name' },
-          ].map(({ label, key, placeholder }) => (
-            <div key={key}>
-              <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
-              <input value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })}
-                placeholder={placeholder}
-                className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+          {/* Title */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+            <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })}
+              placeholder="Post title..."
+              className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+
+          {/* Author */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Author</label>
+            <input value={form.author} onChange={(e) => setForm({ ...form, author: e.target.value })}
+              placeholder="Author name"
+              className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+          </div>
+
+          {/* Image Upload */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Blog Image</label>
+            <div
+              onClick={() => fileRef.current.click()}
+              className="border-2 border-dashed border-gray-200 rounded-xl p-4 text-center cursor-pointer hover:border-primary transition">
+              {preview ? (
+                <div className="relative">
+                  <img src={preview} alt="preview" className="w-full h-40 object-cover rounded-lg" />
+                  {uploading && (
+                    <div className="absolute inset-0 bg-black/40 rounded-lg flex items-center justify-center">
+                      <span className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    </div>
+                  )}
+                  <p className="text-xs text-gray-400 mt-2">{uploading ? 'Uploading to Cloudinary...' : 'Click to change image'}</p>
+                </div>
+              ) : (
+                <div className="py-4">
+                  <div className="text-3xl mb-2">🖼️</div>
+                  <p className="text-sm text-gray-500 font-medium">Click to upload image</p>
+                  <p className="text-xs text-gray-400 mt-1">PNG, JPG, WEBP supported</p>
+                </div>
+              )}
             </div>
-          ))}
+            <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handleFileChange} />
+          </div>
+
+          {/* Category + Read Time */}
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
@@ -89,6 +136,8 @@ function BlogModal({ form, setForm, onSave, onClose, loading, editId }) {
                 className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
             </div>
           </div>
+
+          {/* Content */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Content</label>
             <textarea value={form.content} onChange={(e) => setForm({ ...form, content: e.target.value })}
@@ -100,9 +149,9 @@ function BlogModal({ form, setForm, onSave, onClose, loading, editId }) {
           <button onClick={onClose} className="flex-1 border border-gray-200 text-gray-600 py-2.5 rounded-xl hover:bg-gray-50 transition text-sm font-medium">
             Cancel
           </button>
-          <button onClick={onSave} disabled={loading}
+          <button onClick={onSave} disabled={loading || uploading}
             className="flex-1 bg-primary text-white py-2.5 rounded-xl hover:bg-blue-800 transition text-sm font-semibold disabled:opacity-60">
-            {loading ? 'Saving...' : editId ? 'Update Post' : 'Publish Post'}
+            {loading ? 'Saving...' : uploading ? 'Uploading...' : editId ? 'Update Post' : 'Publish Post'}
           </button>
         </div>
       </div>
@@ -139,29 +188,25 @@ export default function Blog() {
   useEffect(() => { fetchPosts(); }, [fetchPosts]);
 
   const handleSearch = (e) => { e.preventDefault(); setSearch(searchInput); setPage(1); };
-
   const handleCategoryChange = (cat) => { setCategory(cat); setPage(1); };
-
   const openCreate = () => { setForm(emptyForm); setEditId(null); setShowModal(true); };
-
   const openEdit = (post) => {
-    setForm({ title: post.title, excerpt: post.excerpt, content: post.content, image: post.image, category: post.category, author: post.author, readTime: post.readTime });
+    setForm({ title: post.title, content: post.content, image: post.image, category: post.category, author: post.author, readTime: post.readTime });
     setEditId(post._id);
     setShowModal(true);
   };
-
   const handleDelete = async (id) => {
     if (!window.confirm('Delete this post?')) return;
     await deleteBlog(id);
     fetchPosts();
   };
-
   const handleSave = async () => {
-    if (!form.title || !form.excerpt || !form.content) return alert('Title, excerpt and content are required.');
+    if (!form.title || !form.content) return alert('Title and content are required.');
     setSaving(true);
     try {
-      if (editId) await updateBlog(editId, form);
-      else await createBlog(form);
+      const payload = { ...form, excerpt: form.content.slice(0, 150).trim() };
+      if (editId) await updateBlog(editId, payload);
+      else await createBlog(payload);
       setShowModal(false);
       fetchPosts();
     } catch (err) { alert(err.response?.data?.message || 'Error saving post'); }
@@ -170,7 +215,6 @@ export default function Blog() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Hero */}
       <div className="bg-gradient-to-r from-primary to-blue-800 text-white py-16 px-6 text-center">
         <span className="text-sm font-semibold bg-white/10 border border-white/20 px-4 py-1 rounded-full">
           📰 School Blog & News
@@ -182,20 +226,15 @@ export default function Blog() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-12">
-        {/* Search + Admin toggle */}
         <div className="flex flex-col md:flex-row gap-4 justify-between items-center mb-8">
           <form onSubmit={handleSearch} className="flex gap-2 w-full md:w-auto">
             <input value={searchInput} onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search posts..."
               className="border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary w-64" />
-            <button type="submit" className="bg-primary text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-blue-800 transition">
-              Search
-            </button>
+            <button type="submit" className="bg-primary text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-blue-800 transition">Search</button>
             {search && (
               <button type="button" onClick={() => { setSearch(''); setSearchInput(''); setPage(1); }}
-                className="border border-gray-200 text-gray-500 px-4 py-2.5 rounded-xl text-sm hover:bg-gray-100 transition">
-                Clear
-              </button>
+                className="border border-gray-200 text-gray-500 px-4 py-2.5 rounded-xl text-sm hover:bg-gray-100 transition">Clear</button>
             )}
           </form>
           <div className="flex gap-3">
@@ -212,7 +251,6 @@ export default function Blog() {
           </div>
         </div>
 
-        {/* Category filters */}
         <div className="flex flex-wrap gap-2 mb-8">
           {CATEGORIES.map((cat) => (
             <button key={cat} onClick={() => handleCategoryChange(cat)}
@@ -222,7 +260,6 @@ export default function Blog() {
           ))}
         </div>
 
-        {/* Results count */}
         {!loading && (
           <p className="text-sm text-gray-400 mb-6">
             {total} post{total !== 1 ? 's' : ''} found
@@ -231,7 +268,6 @@ export default function Blog() {
           </p>
         )}
 
-        {/* Grid */}
         {loading ? (
           <div className="grid md:grid-cols-3 gap-8">
             {Array.from({ length: 6 }).map((_, i) => (
@@ -258,7 +294,6 @@ export default function Blog() {
           </div>
         )}
 
-        {/* Pagination */}
         {totalPages > 1 && (
           <div className="flex justify-center gap-2 mt-12">
             <button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page === 1}

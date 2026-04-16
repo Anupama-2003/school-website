@@ -1,14 +1,12 @@
 const Gallery = require('../models/Gallery');
 const cloudinary = require('../config/cloudinary');
-const streamifier = require('streamifier');
 
 const uploadToCloudinary = (buffer) =>
   new Promise((resolve, reject) => {
-    const stream = cloudinary.uploader.upload_stream(
+    cloudinary.uploader.upload_stream(
       { folder: 'school-gallery' },
       (err, result) => (err ? reject(err) : resolve(result))
-    );
-    streamifier.createReadStream(buffer).pipe(stream);
+    ).end(buffer);
   });
 
 exports.getAll = async (req, res, next) => {

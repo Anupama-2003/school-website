@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
         <div>
           <div className="flex items-center gap-3 mb-3">
-            <img src="/logo.png" alt="Aionpixel School Logo" className="w-10 h-10 rounded-full object-cover shadow" />
+            <img src="/logo (2).png" alt="Aionpixel School Logo" className="w-10 h-10 rounded-full object-cover shadow" />
             <h3 className="text-xl font-bold">Aionpixel School</h3>
           </div>
           <p className="text-sm text-blue-200">Empowering students to reach their full potential since 1995.</p>
@@ -22,8 +22,8 @@ export default function Footer() {
         </div>
         <div>
           <h4 className="font-semibold mb-3">Contact</h4>
-          <p className="text-sm text-blue-200">📍 123 School Lane, City</p>
-          <p className="text-sm text-blue-200">📞 +1 234 567 8900</p>
+          <p className="text-sm text-blue-200">📍 BCG Tower, Kakand, Ernakulam</p>
+          <p className="text-sm text-blue-200">📞 +91 8943935013</p>
           <p className="text-sm text-blue-200">✉️ info@aionpixel.edu</p>
         </div>
       </div>

@@ -6,14 +6,14 @@ const INFO_CARDS = [
   {
     icon: '📍',
     title: 'Visit Us',
-    lines: ['123 School Lane, Westlands', 'Nairobi, Kenya'],
+    lines: ['BCG Tower, Kakand', 'Ernakulam, Kerala'],
     action: { label: 'Get Directions', href: 'https://maps.google.com' },
   },
   {
     icon: '📞',
     title: 'Call Us',
-    lines: ['+1 234 567 8900', '+1 234 567 8901'],
-    action: { label: 'Call Now', href: 'tel:+12345678900' },
+    lines: ['+91 8943935013'],
+    action: { label: 'Call Now', href: 'tel:+918943935013' },
   },
   {
     icon: '✉️',
@@ -103,9 +103,9 @@ export default function Contact() {
               <div className="bg-primary text-white rounded-2xl p-6">
                 <h3 className="font-bold text-lg mb-4">Quick Contact</h3>
                 <div className="space-y-3 text-sm">
-                  <a href="tel:+12345678900" className="flex items-center gap-3 hover:text-secondary transition">
+                  <a href="tel:+918943935013" className="flex items-center gap-3 hover:text-secondary transition">
                     <span className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">📞</span>
-                    +1 234 567 8900
+                    +91 8943935013
                   </a>
                   <a href="mailto:info@aionpixel.edu" className="flex items-center gap-3 hover:text-secondary transition">
                     <span className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">✉️</span>
@@ -113,7 +113,7 @@ export default function Contact() {
                   </a>
                   <div className="flex items-center gap-3">
                     <span className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">📍</span>
-                    123 School Lane, Nairobi
+                    BCG Tower, Kakand, Ernakulam
                   </div>
                 </div>
               </div>

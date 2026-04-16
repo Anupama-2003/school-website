@@ -6,7 +6,10 @@ export default function Footer() {
     <footer className="bg-primary text-white py-10 px-6">
       <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
         <div>
-          <h3 className="text-xl font-bold mb-3">🏫 BrightFuture School</h3>
+          <div className="flex items-center gap-3 mb-3">
+            <img src="/logo.png" alt="Aionpixel School Logo" className="w-10 h-10 rounded-full object-cover shadow" />
+            <h3 className="text-xl font-bold">Aionpixel School</h3>
+          </div>
           <p className="text-sm text-blue-200">Empowering students to reach their full potential since 1995.</p>
         </div>
         <div>
@@ -21,10 +24,10 @@ export default function Footer() {
           <h4 className="font-semibold mb-3">Contact</h4>
           <p className="text-sm text-blue-200">📍 123 School Lane, City</p>
           <p className="text-sm text-blue-200">📞 +1 234 567 8900</p>
-          <p className="text-sm text-blue-200">✉️ info@brightfuture.edu</p>
+          <p className="text-sm text-blue-200">✉️ info@aionpixel.edu</p>
         </div>
       </div>
-      <p className="text-center text-blue-300 text-xs mt-8">© 2024 BrightFuture School. All rights reserved.</p>
+      <p className="text-center text-blue-300 text-xs mt-8">© 2024 Aionpixel School. All rights reserved.</p>
     </footer>
   );
 }

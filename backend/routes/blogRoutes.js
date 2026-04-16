@@ -1,12 +1,12 @@
 const express = require('express');
 const router = express.Router();
-const { getAll, getOne, create, update, remove } = require('../controllers/blogController');
-const protect = require('../middleware/authMiddleware');
+const { getAll, getOne, getRelated, create, update, remove } = require('../controllers/blogController');
 
 router.get('/', getAll);
-router.get('/:id', getOne);
-router.post('/', protect, create);
-router.put('/:id', protect, update);
-router.delete('/:id', protect, remove);
+router.get('/related/:category', getRelated);
+router.get('/:slug', getOne);
+router.post('/', create);
+router.put('/:id', update);
+router.delete('/:id', remove);
 
 module.exports = router;

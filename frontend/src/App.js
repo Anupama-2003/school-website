@@ -7,6 +7,11 @@ import About from './pages/About';
 import Admissions from './pages/Admissions';
 import Curriculum from './pages/Curriculum';
 import Contact from './pages/Contact';
+import Blog from './pages/Blog';
+import BlogDetail from './pages/BlogDetail';
+import Parents from './pages/Parents';
+import Careers from './pages/Careers';
+import Gallery from './pages/Gallery';
 
 function App() {
   return (
@@ -18,6 +23,11 @@ function App() {
         <Route path="/admissions" element={<Admissions />} />
         <Route path="/curriculum" element={<Curriculum />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:slug" element={<BlogDetail />} />
+        <Route path="/parents" element={<Parents />} />
+        <Route path="/careers" element={<Careers />} />
+        <Route path="/gallery" element={<Gallery />} />
       </Routes>
       <Footer />
     </Router>

@@ -1,10 +1,11 @@
 const express = require('express');
 const router = express.Router();
-const { getAll, create, remove } = require('../controllers/testimonialController');
-const protect = require('../middleware/authMiddleware');
+const { getAll, getStats, create, update, remove } = require('../controllers/testimonialController');
 
 router.get('/', getAll);
-router.post('/', protect, create);
-router.delete('/:id', protect, remove);
+router.get('/stats', getStats);
+router.post('/', create);
+router.patch('/:id', update);
+router.delete('/:id', remove);
 
 module.exports = router;
